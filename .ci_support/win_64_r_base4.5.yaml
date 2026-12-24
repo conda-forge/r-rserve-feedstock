@@ -2,10 +2,16 @@ channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+cran_mirror:
+- https://cloud.r-project.org
+libblas:
+- 3.9.* *netlib
+liblapack:
+- 3.9.* *netlib
 m2w64_c_compiler:
 - gcc
 m2w64_c_compiler_version:
-- '14'
+- '15'
 m2w64_c_stdlib:
 - m2w64-sysroot
 m2w64_c_stdlib_version:
@@ -13,9 +19,9 @@ m2w64_c_stdlib_version:
 m2w64_cxx_compiler:
 - gxx
 m2w64_cxx_compiler_version:
-- '14'
+- '15'
 openssl:
-- '3'
+- '3.5'
 pin_run_as_build:
   r-base:
     min_pin: x.x

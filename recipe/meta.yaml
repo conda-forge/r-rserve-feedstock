@@ -1,18 +1,18 @@
-{% set version = '1.8-14' %}
+{% set version = '1.8-19.1' %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-rserve
-  version: {{ version|replace("-", "_") }}
+  version: '{{ version|replace("-", "_") }}'
 
 source:
-  url: 
-    - https://www.rforge.net/src/contrib/Rserve_{{ version }}.tar.gz
-    - https://www.rforge.net/Rserve/snapshot/Rserve_{{ version }}.tar.gz
-  sha256: 826088032e1c9fef751d01c634945be9e4db914f89b41638f09e996618f177da
+  url:
+    - {{ cran_mirror }}/src/contrib/Rserve_{{ version }}.tar.gz
+    - {{ cran_mirror }}/src/contrib/Archive/Rserve/Rserve_{{ version }}.tar.gz
+  sha256: d57fcf5861cfba1a5dd7284967c80e57c4d5233ba6d9c8a7bcc17249d364a493
 
 build:
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
@@ -38,7 +38,8 @@ requirements:
     - {{ posix }}zip               # [win]
   host:
     - r-base
-    - libblas                      # [linux]
+    - libblas
+    - liblapack
     - libxcrypt                    # [linux]
     - openssl
   run:
